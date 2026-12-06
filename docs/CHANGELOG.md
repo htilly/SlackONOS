@@ -7,16 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-06
+
 ### Changed
 - **OpenAI TTS now uses the Realtime API** - OpenAI shuts down `gpt-4o-mini-tts`, `tts-1` and `tts-1-hd` on 2027-01-06 ([deprecations](https://developers.openai.com/api/docs/deprecations)), and their replacement `gpt-realtime-2.1-mini` only works through the Realtime API. With `ttsProvider: openai`, speech is now generated over a short Realtime WebSocket session using the same `openaiApiKey`, and played on Sonos as WAV (`/tts.wav`). Google TTS is unchanged (`/tts.mp3`). Closes #413.
 - **Defaults** - `openaiTtsModel` defaults to `gpt-realtime-2.1-mini` and `openaiTtsVoice` to `marin`. `openaiTtsSpeed` is limited to 0.25–1.5 (the Realtime range).
+- **Dependency upgrades** - `posthog-node` 5.71.0 → 6.7.0 (major; SlackONOS only uses `capture()` and `shutdown()`, which are unchanged, and `shutdown()` no longer rejects when events can't be delivered), `openai` 7.56.0 → 7.71.0, `@slack/web-api` 8.3.0 → 8.6.0. Overrides: `axios` → 1.22.0, `undici` → 7.30.5, `glob` → 14.0.7, `minimatch` → 11.0.10, `serialize-javascript` → 7.1.5. Lock file refreshed, and the pinned `actions/setup-node` and `github/codeql-action` digests updated.
 
 ### Security
+- **`ws` memory exhaustion** ([GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), high) - Bumped the transitive `ws` (8.21.0 → 8.23.1, used by `discord.js` and `openai`). Older versions could be made to queue unbounded automatic pong responses.
+- **`cross-spawn`** ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh), [GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f)) - Bumped 7.0.6 → 7.1.2. Windows-only, and only pulled in by the test tooling (not in the production image).
 - **`ip` removed** ([GHSA-2p57-rm9w-gvfp](https://github.com/advisories/GHSA-2p57-rm9w-gvfp)) - Bumped `sonos` to 1.14.4, which drops its `ip` dependency ([bencevans/node-sonos#575](https://github.com/bencevans/node-sonos/pull/575)). `npm audit` reports 0 vulnerabilities.
 
 ### Upgrade notes
 - Configs that still name a retired speech model (`gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`) keep working: the model is replaced with `gpt-realtime-2.1-mini` and a warning is logged. Voices only offered by the old models (`fable`, `onyx`, `nova`) fall back to `marin`.
 - Restricted OpenAI API keys need Realtime access in addition to the existing permissions.
+
+### Verification
+- npm test: 907 passing
+- npm audit: 0 vulnerabilities
 
 ## [2.4.2] - 2026-11-15
 
