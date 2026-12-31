@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-31
+
+### Security
+- **`ws` denial of service** ([GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w), [GHSA-25qv-j4h4-x525](https://github.com/advisories/GHSA-25qv-j4h4-x525), [GHSA-rx28-c24h-x234](https://github.com/advisories/GHSA-rx28-c24h-x234), [GHSA-w7p6-25gg-jppr](https://github.com/advisories/GHSA-w7p6-25gg-jppr), high) - Bumped the transitive `ws` 8.23.1 → 8.23.4 (used by `discord.js` and `openai`, so it ships in the production image). Crafted WebSocket frames could exhaust memory, block the event loop or crash the process with an uncaught `TypeError`. ([#429](https://github.com/htilly/SlackONOS/pull/429))
+- **`glob` ignore-pattern bypass** ([CVE-2026-162268](https://nvd.nist.gov/vuln/detail/CVE-2026-162268) / [GHSA-w4g8-mp59-hhc3](https://github.com/advisories/GHSA-w4g8-mp59-hhc3), [CVE-2026-162270](https://nvd.nist.gov/vuln/detail/CVE-2026-162270) / [GHSA-ph72-6qx5-m2gq](https://github.com/advisories/GHSA-ph72-6qx5-m2gq), low) - Override bumped `glob` 14.0.7 → 15. Only used by the test tooling (`mocha`, `c8`), not in the production image. ([#428](https://github.com/htilly/SlackONOS/pull/428))
+- **`minimatch` CPU and memory DoS** - Override bumped 11.0.10 → 11.0.31. Test tooling only. ([#427](https://github.com/htilly/SlackONOS/pull/427))
+
+### Changed
+- **Dependency upgrades** - `@slack/web-api` 8.6.0 → 8.10.0, `openai` 7.71.0 → 7.83.0, `posthog-node` 6.7.0 → 6.15.0, `discord.js` 14.28.1 → 14.29.0, `@simplewebauthn/server` → 14.2, `axios` → 1.23.0, `form-data` → 4.0.7, `js-yaml` → 4.3.3. Lock file refreshed, and the pinned `github/codeql-action` digest in the Snyk workflow updated. ([#423](https://github.com/htilly/SlackONOS/pull/423), [#424](https://github.com/htilly/SlackONOS/pull/424), [#425](https://github.com/htilly/SlackONOS/pull/425), [#426](https://github.com/htilly/SlackONOS/pull/426))
+
+### Verification
+- npm test: 907 passing
+- npm audit: 0 vulnerabilities
+
 ## [2.5.0] - 2026-12-06
 
 ### Changed
